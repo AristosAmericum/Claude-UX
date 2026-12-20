@@ -1,0 +1,26 @@
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+.eggs/
+build/
+dist/
+
+# Virtualenv
+venv/
+.venv/
+
+# Runtime state & cache (coordinator)
+state.json
+audio-cache/
+
+# Session secrets & render debug — NEVER commit (full Google session / logged-in DOM)
+cookies.json
+*.cookies.json
+render-debug/
+
+# OS
+.DS_Store
+
+# Deploy runtime logs (launchd)
+logs/

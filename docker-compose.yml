@@ -1,0 +1,20 @@
+version: '3.8'
+
+services:
+  coordinator:
+    build: .
+    ports:
+      - "8000:8000"
+    environment:
+      # Inject the NotebookLM cookies from your local environment variable
+      - NLM_COOKIES=${NLM_COOKIES}
+      # Shared-secret bearer token guarding the JSON API (the /audio mount stays open).
+      # Required before exposing the coordinator beyond localhost.
+      - COORDINATOR_TOKEN=${COORDINATOR_TOKEN}
+      - LOCAL_AUDIO_CACHE=/app/audio-cache
+    volumes:
+      # Persistent volume to store downloaded audio overview M4As across container restarts
+      - audio-cache:/app/audio-cache
+
+volumes:
+  audio-cache:
